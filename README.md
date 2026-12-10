@@ -2,8 +2,6 @@
 
 This Playwright suite tests a local sports article widget that shows decimal odds from three fictional providers for the Lakers to beat the Warriors. Open [widget.html](widget.html) directly in a browser to try the controls. The fixture simulates provider navigation and displays tracking events under **Recorded click events**.
 
-Explore the [QA assignment mind map in NotebookLM](https://notebooklm.link.google/4wmyFyeeE3Ra).
-
 ## Run the tests
 
 From the repository root, install the dependencies and Chromium, then run the widget suite.
@@ -33,14 +31,17 @@ await widgetPage.localDataControls.sendSnapshot(2, { A: 1, B: 2, C: 3 });
 await expect(widgetPage.matchup.providerOdds('C')).toHaveText('3.00');
 ```
 
-## What the tests verify
+## Tests selected for the assignment
 
-| Test | What it does and checks |
-| --- | --- |
-| Tied Best Value | Sends `2.20` for A and B and `1.0` for C. A and B each get a badge, and C shows `--`. Valid decimal odds are finite numbers greater than `1`. |
-| All odds unavailable | Starts with one badge, then submits `1`, the text `Infinity`, and a blank field. All three rows show `--`, and the existing highlight clears. |
-| Snapshot version ordering | Applies version `12` with A as the winner. Then sends version `11` and another version `12`, both with better odds for B. Both submissions are ignored, and A keeps its `3.00` odds and Best Value status. |
-| Provider links | Checks the link for each provider against the fixture URL `https://sportsbook.example/bet` and verifies the provider ID, game ID `g1`, and `source=widget` query parameter. |
-| Click tracking | Clicks Provider B twice and checks for two `provider_click` events. Both events have the correct `providerId`, `gameId`, and widget `instanceId`, and each has a distinct, non-empty `eventId`. |
+| Test | What it verifies | Why it matters |
+| --- | --- | --- |
+| Provider click tracking | Clicks Provider B twice and checks for two `provider_click` events with the correct `providerId`, `gameId`, and widget `instanceId`. Each event has a distinct, non-empty `eventId`. | Missing, duplicate, or misattributed events can skew reporting even when the provider link appears to work. |
+| Snapshot version ordering | Applies version `12` with A as the winner. Then sends version `11` and another version `12`, both with better odds for B. A keeps its `3.00` odds and **Best Value** status. | An outdated snapshot could replace current odds and make the widget recommend the wrong offer. |
 
 The configured browser is desktop Chromium. The suite verifies the local fixture, including its simulated navigation and on-page event log.
+
+## Additional coverage ideas
+
+The mind map shows how to extend the suite with checks for tied **Best Value** badges, the all-invalid odds state, and provider link destinations. [NotebookLM mind map](https://notebooklm.link.google/4wmyFyeeE3Ra)
+
+![alt text](image.png)
