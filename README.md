@@ -2,6 +2,8 @@
 
 This Playwright suite tests a local sports article widget that shows decimal odds from three fictional providers for the Lakers to beat the Warriors. Open [widget.html](widget.html) directly in a browser to try the controls. The fixture simulates provider navigation and displays tracking events under **Recorded click events**.
 
+The written answers on quality approach, team leadership, and the launch decision are in the [submission folder](submission/).
+
 ## Run the tests
 
 From the repository root, install the dependencies and Chromium, then run the widget suite.
